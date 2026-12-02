@@ -211,3 +211,4 @@ hist(residuals)
 #Tukey test to see detailed temp differences in various below/above snow between
 #urban and non-urban
 tukey_test_temp <- TukeyHSD(a_test_temp)
+
