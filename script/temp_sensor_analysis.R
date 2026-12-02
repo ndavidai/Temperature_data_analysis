@@ -192,7 +192,22 @@ ggplot(temp_diff,
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
+#t-test between above and below snow temps
 
+above_temp <- temp_sensor_data %>% filter(snow_position == "above")
+below_temp <- temp_sensor_data %>% filter(snow_position == "below")
 
+t_test_temp <- t.test(above_temp$temperature_c, below_temp$temperature_c)
 
+#2-way ANOVA to examine an urban effect on the temp differences
+a_test_temp <- aov(temperature_c~snow_position*urban, data = temp_sensor_data)
 
+summary(a_test_temp)
+
+#check data normality
+residuals <- a_test_temp$residuals
+hist(residuals)
+
+#Tukey test to see detailed temp differences in various below/above snow between
+#urban and non-urban
+tukey_test_temp <- TukeyHSD(a_test_temp)
